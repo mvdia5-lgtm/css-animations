@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link underline · CSS animations</title>
+<style>
+  body { margin: 15vh 8vw; font: 500 1.5rem/1.6 system-ui; }
+  a {
+    color: #234f48;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 25% 2px no-repeat;
+  }
+  a:hover, a:focus-visible { background-size: 100% 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    a { transition: background-size 180ms ease-out; }
+  }
+  @media (forced-colors: active) {
+    a { text-decoration: underline; }
+  }
+</style>
+<a href="https://github.com/mvdia5-lgtm/css-animations">View the source</a>
+</html>
