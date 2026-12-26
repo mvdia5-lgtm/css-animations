@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure icon · CSS animations</title>
+<style>
+  body { margin: 15vh 8vw; font: 1.125rem/1.6 system-ui; color: #234f48; }
+  details { max-width: 32rem; border-block: 1px solid; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid; outline-offset: 4px; }
+  .icon { display: grid; flex: none; }
+  .icon::before, .icon::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 1em;
+    border-top: 2px solid;
+  }
+  .icon::after { transform: rotate(90deg); }
+  details[open] .icon::after { transform: rotate(0deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .icon::after { transition: transform 180ms ease-out; }
+  }
+  p { margin: 0 0 1rem; }
+</style>
+<details>
+  <summary>How does the icon change?<span class="icon" aria-hidden="true"></span></summary>
+  <p>Opening the answer rotates the vertical stroke until it overlaps the horizontal one.</p>
+</details>
+</html>
